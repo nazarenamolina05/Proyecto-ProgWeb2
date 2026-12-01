@@ -1,9 +1,9 @@
 <main class="editor-panel">
-    <a href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion={{origen}}{{#categoria_filtro}}&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_actual}}{{/categoria_filtro}}">Volver a {{origen}}</a>
+    <a href="{{base}}/editor/show?seccion={{origen}}{{#categoria_filtro}}&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_actual}}{{/categoria_filtro}}">Volver a {{origen}}</a>
     <section class="editor-seccion" aria-labelledby="titulo-editor">
         <h1 id="titulo-editor">{{titulo}}</h1>
         {{#error}}<p class="grammys-error" role="alert">{{error}}</p>{{/error}}
-        <form class="editor-formulario" method="post" action="{{base}}/index.php?controller=editor&amp;method=guardar">
+        <form class="editor-formulario" method="post" action="{{base}}/editor/guardar">
             <input type="hidden" name="token" value="{{token}}">
             <input type="hidden" name="id" value="{{id}}">
             <input type="hidden" name="origen" value="{{origen}}">

@@ -39,7 +39,7 @@ public function login()
     );
 
     if ($usuario === null) {
-        Redirect::to('/index.php?controller=login&method=show&login_error=1');
+        Redirect::to('/login/show?login_error=1');
         return;
     }
 
@@ -61,7 +61,7 @@ public function login()
     $_SESSION['usuario'] = $usuario['usuario'];
     $_SESSION['rol'] = $usuario['rol'];
 
-    Redirect::to('/index.php?controller=lobby&method=show');
+    Redirect::to('/lobby/show');
 }
 
 

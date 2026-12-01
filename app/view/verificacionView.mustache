@@ -12,7 +12,7 @@
         <p class="mensaje error" role="alert">{{error}}</p>
     {{/error}}
 
-    <form action="/index.php?controller=registro&amp;method=verificar"
+    <form action="{{base}}/registro/verificar"
           method="POST">
 
         <input type="hidden" name="email" value="{{email}}">

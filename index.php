@@ -23,13 +23,13 @@ if (isset($_SESSION['usuario_id']) && !$cerrandoSesion) {
     } else {
         $_SESSION['rol'] = $rol;
         if (UsuarioInternoModel::puedeEditar($rol) && $controller !== 'editor') {
-            Redirect::to('/index.php?controller=editor&method=show');
+            Redirect::to('/editor/show');
         }
     }
 }
 
 if ($controller === 'partida' && !isset($_SESSION['usuario_id'])) {
-    Redirect::to('/index.php?controller=login&method=show');
+    Redirect::to('/login/show');
 }
 
 $configuration->getRouter()->dispatch($controller, $method);

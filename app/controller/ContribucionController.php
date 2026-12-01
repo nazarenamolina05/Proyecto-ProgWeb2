@@ -87,7 +87,7 @@ class ContribucionController
                 'Completá todos los campos obligatorios.';
 
             Redirect::to(
-                '/index.php?controller=contribucion&method=sugerir'
+                '/contribucion/sugerir'
             );
             return;
         }
@@ -119,7 +119,7 @@ class ContribucionController
         }
 
         Redirect::to(
-            '/index.php?controller=contribucion&method=sugerir'
+            '/contribucion/sugerir'
         );
     }
 
@@ -148,7 +148,7 @@ class ContribucionController
                 'No hay una pregunta para reportar.';
 
             Redirect::to(
-                '/index.php?controller=partida&method=show'
+                '/partida/show'
             );
             return;
         }
@@ -165,7 +165,7 @@ class ContribucionController
                 'Primero tenés que terminar la pregunta.';
 
             Redirect::to(
-                '/index.php?controller=partida&method=show'
+                '/partida/show'
             );
             return;
         }
@@ -187,7 +187,7 @@ class ContribucionController
                 'La pregunta que intentás reportar no es válida.';
 
             Redirect::to(
-                '/index.php?controller=partida&method=show'
+                '/partida/show'
             );
             return;
         }
@@ -197,7 +197,7 @@ class ContribucionController
 
         if (!is_string($motivo)) {
             $_SESSION['partida_error'] = 'Ingresá un motivo válido para el reporte.';
-            Redirect::to('/index.php?controller=partida&method=show');
+            Redirect::to('/partida/show');
             return;
         }
 
@@ -206,7 +206,7 @@ class ContribucionController
                 'El motivo no puede superar los 500 caracteres.';
 
             Redirect::to(
-                '/index.php?controller=partida&method=show'
+                '/partida/show'
             );
             return;
         }
@@ -232,7 +232,7 @@ class ContribucionController
         }
 
         Redirect::to(
-            '/index.php?controller=partida&method=show'
+            '/partida/show'
         );
     }
 
@@ -243,7 +243,7 @@ class ContribucionController
     {
         if (!isset($_SESSION['usuario_id'])) {
             Redirect::to(
-                '/index.php?controller=login&method=show'
+                '/login/show'
             );
             return false;
         }

@@ -11,7 +11,7 @@
         <p class="mensaje error" role="alert">{{.}}</p>
     {{/errores}}
 
-    <form method="post" action="index.php?controller=perfil&amp;method=actualizar"
+    <form method="post" action="{{base}}/perfil/actualizar"
           enctype="multipart/form-data">
 
         {{#foto}}
@@ -67,7 +67,7 @@
     </form>
 
     <p class="login">
-        <a href="index.php?controller=perfil&amp;method=show">Cancelar</a>
+        <a href="{{base}}/perfil/show">Cancelar</a>
     </p>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">

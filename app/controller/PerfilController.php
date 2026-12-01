@@ -47,14 +47,12 @@ class PerfilController
     {
         $id = $this->idSesion();
         if (!$id) {
-            header('Location: index.php?controller=login&method=show');
-            exit;
+            Redirect::to('/login/show');
         }
 
         $usuario = $this->model->getUsuario($id);
         if (!$usuario) {
-            header('Location: index.php?controller=perfil&method=show');
-            exit;
+            Redirect::to('/perfil/show');
         }
 
         $data = $this->validator->paraVista($usuario);
@@ -69,8 +67,7 @@ class PerfilController
     {
         $id = $this->idSesion();
         if (!$id) {
-            header('Location: index.php?controller=login&method=show');
-            exit;
+            Redirect::to('/login/show');
         }
 
         $datos = $this->validator->leer($_POST);
@@ -113,8 +110,7 @@ class PerfilController
             $this->fotoService->borrar($anterior);
         }
 
-        header('Location: index.php?controller=perfil&method=show');
-        exit;
+        Redirect::to('/perfil/show');
     }
 
     private function idSesion()
@@ -155,7 +151,7 @@ if ($totalRespuestas === 0 || $porcentaje < 50) {
 }
         $data["mapa_url"] = $this->mapa->getUrl($usuario["latitud"], $usuario["longitud"]);
         $data["url_perfil"] = $this->armarUrlPerfil($usuario["id"]);
-        $data["url_editar"] = "index.php?controller=perfil&method=editar";
+        $data["url_editar"] = "perfil/editar";
         $data["qr_url"] = $this->qr->getUrl($data["url_perfil"]);
         $data["es_propio"] = isset($_SESSION['usuario_id'])
             && (int) $_SESSION['usuario_id'] === (int) $usuario["id"];
@@ -189,7 +185,7 @@ if ($totalRespuestas === 0 || $porcentaje < 50) {
         $carpeta = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
         return $protocolo . "://" . $_SERVER['HTTP_HOST'] . $carpeta
-            . "/index.php?controller=perfil&method=show&id=" . (int) $id;
+            . "/perfil/show?id=" . (int) $id;
     }
 
     private function armarFotoUrl($foto)

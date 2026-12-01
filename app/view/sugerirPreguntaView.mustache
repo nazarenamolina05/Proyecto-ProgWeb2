@@ -36,7 +36,7 @@
                 <form
                     class="grammys-login"
                     method="POST"
-                    action="{{base}}/index.php?controller=contribucion&amp;method=guardarSugerencia"
+                    action="{{base}}/contribucion/guardarSugerencia"
                 >
 
                     <input
@@ -168,14 +168,14 @@
             {{/hay_categorias}}
 
             {{#volver_partida}}
-                <a class="grammys-text-link" href="{{base}}/index.php?controller=partida&amp;method=show">
+                <a class="grammys-text-link" href="{{base}}/partida/show">
                     Volver a la partida
                 </a>
             {{/volver_partida}}
 
             <a
                 class="grammys-text-link"
-                href="{{base}}/index.php?controller=home&amp;method=show"
+                href="{{base}}/home/show"
             >
                 Volver al inicio
             </a>
