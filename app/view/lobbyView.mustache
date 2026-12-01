@@ -34,13 +34,13 @@
 
     {{! Navegación principal }}
     <nav class="lobby-acciones" aria-label="Acciones del lobby">
-        <a class="grammys-button" href="{{base}}/index.php?controller=partida&amp;method=categorias">
+        <a class="grammys-button" href="{{base}}/partida/categorias">
             <span aria-hidden="true">♫</span> Nueva partida
         </a>
-        <a class="grammys-button" href="{{base}}/index.php?controller=lobby&amp;method=ranking">
+        <a class="grammys-button" href="{{base}}/lobby/ranking">
             <span aria-hidden="true">★</span> Ranking global
         </a>
-        <a class="grammys-button" href="{{base}}/index.php?controller=contribucion&amp;method=sugerir">
+        <a class="grammys-button" href="{{base}}/contribucion/sugerir">
             <span aria-hidden="true">✎</span> Sugerir una pregunta
         </a>
     </nav>
@@ -111,7 +111,7 @@
         <p class="lobby-vacio">Todavía no hay jugadores en el ranking.</p>
         {{/hay_top}}
         <p class="lobby-link-aparte">
-            <a class="grammys-text-link" href="{{base}}/index.php?controller=lobby&amp;method=ranking">Ver ranking completo</a>
+            <a class="grammys-text-link" href="{{base}}/lobby/ranking">Ver ranking completo</a>
         </p>
     </section>
 </main>

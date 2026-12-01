@@ -34,7 +34,7 @@
         {{/mensaje}}
 
         {{#elegir_categoria}}
-            <form method="post" action="{{base}}/index.php?controller=partida&amp;method=elegirCategoria">
+            <form method="post" action="{{base}}/partida/elegirCategoria">
                 <input type="hidden" name="token" value="{{token}}">
                 <fieldset class="progreso-categorias">
                     <legend class="progreso-solo-lector">Elegí una categoría para jugar</legend>
@@ -93,7 +93,7 @@
                             <button class="grammys-button partida-accion-terminar" type="submit">Ver resultado</button>
                         </form>
                     {{/revisar_resultado}}
-                    <a class="grammys-button" href="{{base}}/index.php?controller=partida&amp;method=categorias">Volver a jugar</a>
+                    <a class="grammys-button" href="{{base}}/partida/categorias">Volver a jugar</a>
                 </div>
             </dialog>
         {{/derrota}}
@@ -171,7 +171,7 @@
 
             <form
                 method="post"
-                action="{{base}}/index.php?controller=partida&amp;method=responder"
+                action="{{base}}/partida/responder"
             >
                 <input
                     type="hidden"
@@ -209,7 +209,7 @@
             <form
                 class="partida-terminar-en-curso"
                 method="post"
-                action="{{base}}/index.php?controller=partida&amp;method=terminar"
+                action="{{base}}/partida/terminar"
             >
                 <input
                     type="hidden"
@@ -230,7 +230,7 @@
             <form
                 id="partida-formulario-tiempo"
                 method="post"
-                action="{{base}}/index.php?controller=partida&amp;method=responder"
+                action="{{base}}/partida/responder"
                 hidden
             >
                 <input
@@ -352,14 +352,14 @@
                 {{^sin_mas_preguntas}}
                     <p>La partida terminó.</p>
                 {{/sin_mas_preguntas}}
-                <a class="grammys-button" href="{{base}}/index.php?controller=partida&amp;method=categorias">Jugar de nuevo</a>
+                <a class="grammys-button" href="{{base}}/partida/categorias">Jugar de nuevo</a>
             {{/partida_terminada}}
 
             {{^partida_terminada}}
                 <div class="partida-acciones">
                     <form
                         method="post"
-                        action="{{base}}/index.php?controller=partida&amp;method=terminar"
+                        action="{{base}}/partida/terminar"
                     >
                         <input type="hidden" name="token" value="{{token}}">
                         <button class="grammys-button partida-accion partida-accion-terminar" type="submit">
@@ -369,7 +369,7 @@
 
                     <form
                         method="post"
-                        action="{{base}}/index.php?controller=partida&amp;method=comenzar"
+                        action="{{base}}/partida/comenzar"
                     >
                         <input type="hidden" name="token" value="{{token}}">
                         <button class="grammys-button partida-accion partida-accion-seguir" type="submit">
@@ -394,7 +394,7 @@
                     <form
                         class="partida-reporte"
                         method="post"
-                        action="{{base}}/index.php?controller=contribucion&amp;method=reportar"
+                        action="{{base}}/contribucion/reportar"
                     >
                         <input
                             type="hidden"
@@ -428,7 +428,7 @@
 
                 <a
                     class="partida-contribucion"
-                    href="{{base}}/index.php?controller=contribucion&amp;method=sugerir"
+                    href="{{base}}/contribucion/sugerir"
                 >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M9 18h6m-5 3h4m-6-8a7 7 0 1 1 8 0c-1 .8-1 1.5-1 3h-6c0-1.5 0-2.2-1-3Z" />
@@ -496,7 +496,7 @@
         {{^elegir_categoria}}
             <a
                 class="partida-volver"
-                href="{{base}}/index.php?controller=partida&amp;method=categorias"
+                href="{{base}}/partida/categorias"
             >
                 Cambiar categoría
             </a>

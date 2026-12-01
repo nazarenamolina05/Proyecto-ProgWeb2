@@ -17,7 +17,7 @@ class HomeController
     public function show()
     {
         if (isset($_SESSION['usuario_id'])) {
-            Redirect::to('/index.php?controller=lobby&method=show');
+            Redirect::to('/lobby/show');
             return;
         }
         $data = [

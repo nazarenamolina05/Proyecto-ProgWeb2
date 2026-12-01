@@ -47,23 +47,23 @@ if ($esPanelInterno) {
 <body class="<?= $clasesBody ?>">
 
 <nav class="grammys-nav" aria-label="Navegación principal">
-    <a class="grammys-brand" href="<?= $baseUrl ?><?= $esPanelInterno ? '/index.php?controller=editor&amp;method=show' : '/' ?>" aria-label="The Grammys Trivia, <?= $esPanelInterno ? 'panel' : 'inicio' ?>">
+    <a class="grammys-brand" href="<?= $baseUrl ?><?= $esPanelInterno ? '/editor/show' : '/' ?>" aria-label="The Grammys Trivia, <?= $esPanelInterno ? 'panel' : 'inicio' ?>">
         <span>THE<br>GRAMMYS</span><b>TRIVIA</b>
     </a>
     <div class="grammys-nav-links">
         <?php if ($esPanelInterno): ?>
-            <a href="<?= $baseUrl ?>/index.php?controller=editor&amp;method=show">Panel</a>
-            <a class="grammys-nav-cta" href="<?= $baseUrl ?>/index.php?controller=login&amp;method=logout">Salir</a>
+            <a href="<?= $baseUrl ?>/editor/show">Panel</a>
+            <a class="grammys-nav-cta" href="<?= $baseUrl ?>/login/logout">Salir</a>
         <?php elseif (isset($_SESSION['usuario_id'])): ?>
-            <a href="<?= $baseUrl ?>/index.php?controller=lobby&amp;method=show">Inicio</a>
-            <a href="<?= $baseUrl ?>/index.php?controller=lobby&amp;method=ranking">Ranking</a>
-            <a href="<?= $baseUrl ?>/index.php?controller=perfil&amp;method=show&amp;id=<?= (int) $_SESSION['usuario_id'] ?>">Perfil</a>
-            <a class="grammys-nav-cta" href="<?= $baseUrl ?>/index.php?controller=login&amp;method=logout">Salir</a>
+            <a href="<?= $baseUrl ?>/lobby/show">Inicio</a>
+            <a href="<?= $baseUrl ?>/lobby/ranking">Ranking</a>
+            <a href="<?= $baseUrl ?>/perfil/show?id=<?= (int) $_SESSION['usuario_id'] ?>">Perfil</a>
+            <a class="grammys-nav-cta" href="<?= $baseUrl ?>/login/logout">Salir</a>
         <?php else: ?>
             <a href="<?= $baseUrl ?>/">Inicio</a>
             <a href="<?= $esInicio ? '' : $baseUrl . '/' ?>#categorias">Categorías</a>
             <a href="<?= $esInicio ? '' : $baseUrl . '/' ?>#acceso">Iniciar sesión</a>
-            <a class="grammys-nav-cta" href="<?= $baseUrl ?>/index.php?controller=registro&amp;method=show">Registrarse</a>
+            <a class="grammys-nav-cta" href="<?= $baseUrl ?>/registro/show">Registrarse</a>
         <?php endif; ?>
     </div>
 </nav>

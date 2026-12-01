@@ -28,7 +28,7 @@ class RegistroController
     public function registrar()
     {
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-            Redirect::to("/index.php?controller=registro&method=show");
+            Redirect::to("/registro/show");
             return;
         }
 
@@ -184,7 +184,7 @@ class RegistroController
            $resultado = $this->model->verificarCodigo($email, $codigo);
 
 if ($resultado["estado"] === "ok") {
-    Redirect::to("/index.php?controller=login&method=show&verified=1");
+    Redirect::to("/login/show?verified=1");
     return;
 }
 

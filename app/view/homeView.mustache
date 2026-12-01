@@ -10,7 +10,7 @@
             </p>
             <a
                 class="grammys-button grammys-start"
-                href="{{base}}/index.php?controller=partida&amp;method=categorias"
+                href="{{base}}/partida/categorias"
             >
                 <span aria-hidden="true">♫</span>
                 Empezar trivia
@@ -21,7 +21,7 @@
         <div class="grammys-award">
             <img
                 class="grammys-award-image"
-                src="/public/images/grammy-award.png"
+                src="{{base}}/public/images/grammy-award.png"
                 alt="Estatuilla dorada de un premio Grammy"
             >
         </div>
@@ -59,7 +59,7 @@
                 <h2 id="access-title">Hola, {{usuario}}</h2>
                 <p>¿Listo para poner a prueba tu oído musical?</p>
                 <a class="grammys-button" href="#categorias">Explorar la trivia</a>
-                <a class="grammys-text-link" href="{{base}}/index.php?controller=login&amp;method=logout">Cerrar sesión</a>
+                <a class="grammys-text-link" href="{{base}}/login/logout">Cerrar sesión</a>
             </div>
         {{/logueado}}
 
@@ -68,11 +68,11 @@
                 <p class="grammys-eyebrow">Entra en escena</p>
                 <h2 id="access-title">Inicia sesión para jugar</h2>
                 <p>¿Todavía no tienes cuenta? 
-                    <a href="{{base}}/index.php?controller=registro&amp;method=show">Regístrate aquí</a>.
+                    <a href="{{base}}/registro/show">Regístrate aquí</a>.
                 </p>
             </div>
 
-            <form class="grammys-login" method="post" action="{{base}}/index.php?controller=login&amp;method=login">
+            <form class="grammys-login" method="post" action="{{base}}/login/login">
                 {{#error}}
                     <div class="grammys-error" role="alert">{{error}}</div>
                 {{/error}}

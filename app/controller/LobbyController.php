@@ -24,7 +24,7 @@ class LobbyController
     {
         $usuarioId = $this->usuarioLogueado();
         if ($usuarioId === null) {
-            Redirect::to('/index.php?controller=login&method=show');
+            Redirect::to('/login/show');
             return;
         }
 
@@ -45,7 +45,7 @@ class LobbyController
             'tiene_historial' => count($historial) > 0,
             'top' => $top,
             'hay_top' => count($top) > 0,
-            'url_perfil_propio' => 'index.php?controller=perfil&method=show&id=' . $usuarioId,
+            'url_perfil_propio' => 'perfil/show?id=' . $usuarioId,
         ];
 
         $this->render->renderiza('lobby', $data);
@@ -90,7 +90,7 @@ class LobbyController
             $filas[$indice]['es_propio'] = $usuarioId !== null
                 && (int) $fila['id'] === $usuarioId;
             $filas[$indice]['url_perfil'] =
-                'index.php?controller=perfil&method=show&id=' . (int) $fila['id'];
+                'perfil/show?id=' . (int) $fila['id'];
         }
 
         return $filas;

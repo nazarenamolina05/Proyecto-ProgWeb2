@@ -15,7 +15,7 @@
     <p class="mensaje">{{mensaje}}</p>
 {{/mensaje}}
 
-<form action="{{base}}/index.php?controller=login&amp;method=login" method="POST">            <div class="login-campo">
+<form action="{{base}}/login/login" method="POST">            <div class="login-campo">
                 <label for="usuario">Nombre de usuario</label>
                 <input
                     type="text"
@@ -42,7 +42,7 @@
 
         <p class="login-registro">
             ¿Todavía no tenés cuenta?
-            <a href="{{base}}/index.php?controller=registro&amp;method=show">
+            <a href="{{base}}/registro/show">
     Registrate acá
 </a>
         </p>

@@ -1,14 +1,12 @@
 <main class="editor-panel admin-estadisticas">
     <div class="admin-controles">
-        <a href="{{base}}/index.php?controller=editor&amp;method=show">Volver al panel</a>
+        <a href="{{base}}/editor/show">Volver al panel</a>
     </div>
     <h1>Estadísticas de la trivia</h1>
     <p>Del <strong>{{desde}}</strong> al <strong>{{hasta}}</strong></p>
 
     <div class="admin-controles admin-filtros">
-        <form method="get" action="{{base}}/index.php" class="editor-acciones">
-            <input type="hidden" name="controller" value="editor">
-            <input type="hidden" name="method" value="show">
+        <form method="get" action="{{base}}/editor/show" class="editor-acciones">
             <input type="hidden" name="seccion" value="estadisticas">
             <label for="reporte-periodo">Ver por</label>
             <select id="reporte-periodo" name="periodo">

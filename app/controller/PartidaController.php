@@ -76,7 +76,7 @@ class PartidaController
         $categoria = $id ? $this->model->obtenerCategoria($id) : null;
         if ($categoria === null) {
             $_SESSION['partida_error'] = 'Elegí una categoría válida.';
-            Redirect::to('/index.php?controller=partida&method=categorias');
+            Redirect::to('/partida/categorias');
             return;
         }
         if ($this->registrarVencimiento()
@@ -97,7 +97,7 @@ class PartidaController
     public function show()
     {
         if (!isset($_SESSION['partida_categoria'])) {
-            Redirect::to('/index.php?controller=partida&method=categorias');
+            Redirect::to('/partida/categorias');
             return;
         }
         $vistaAutorizada = $_SESSION['partida_vista_autorizada'] ?? false;
@@ -228,7 +228,7 @@ class PartidaController
             return;
         }
         if (!isset($_SESSION['partida_categoria'])) {
-            Redirect::to('/index.php?controller=partida&method=categorias');
+            Redirect::to('/partida/categorias');
             return;
         }
         $this->registrarVencimiento();
@@ -244,7 +244,7 @@ class PartidaController
             return;
         }
         if (!isset($_SESSION['usuario_id'])) {
-            Redirect::to('/index.php?controller=login&method=show');
+            Redirect::to('/login/show');
             return;
         }
         $this->finalizarPartida(false);
@@ -252,7 +252,7 @@ class PartidaController
 
     private function finalizarPartida(bool $porRecarga): void
     {
-        $rutaCategorias = '/index.php?controller=partida&method=categorias';
+        $rutaCategorias = '/partida/categorias';
         $usuarioId = $_SESSION['usuario_id'] ?? null;
         if (!isset($_SESSION['partida_categoria'], $_SESSION['partida_resumen'], $_SESSION['partida_dificultad'])) {
             $_SESSION['partida_error'] = 'No hay una partida activa para guardar.';
@@ -331,7 +331,7 @@ class PartidaController
     private function irAPartida(): void
     {
         $_SESSION['partida_vista_autorizada'] = true;
-        Redirect::to('/index.php?controller=partida&method=show');
+        Redirect::to('/partida/show');
     }
 
     private function crearPartida()

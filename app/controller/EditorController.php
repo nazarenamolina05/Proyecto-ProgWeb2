@@ -14,7 +14,7 @@ use Redirect;
 
 class EditorController
 {
-    private const PANEL = '/index.php?controller=editor&method=show';
+    private const PANEL = '/editor/show';
     private const PREGUNTAS_POR_PAGINA = 10;
 
     public function __construct(
@@ -400,7 +400,7 @@ class EditorController
     private function autorizar(?string $rolRequerido = null): bool
     {
         if (!isset($_SESSION['usuario_id'])) {
-            Redirect::to('/index.php?controller=home&method=show#acceso');
+            Redirect::to('/home/show#acceso');
             return false;
         }
 
@@ -461,7 +461,7 @@ class EditorController
     ): void
     {
         $_SESSION[$error ? 'editor_error' : 'editor_mensaje'] = $mensaje;
-        $ruta = self::PANEL . '&seccion=' . $seccion;
+        $ruta = self::PANEL . '?seccion=' . $seccion;
         if ($seccion === 'preguntas' && $filtro !== null) {
             $ruta .= '&categoria=' . $filtro . '&pagina=' . $pagina;
         }

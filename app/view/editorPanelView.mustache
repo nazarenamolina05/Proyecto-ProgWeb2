@@ -9,7 +9,7 @@
         </div>
         <div class="editor-inicio">
             <nav class="editor-tarjetas" aria-label="Secciones del panel">
-                <a class="editor-tarjeta" href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=preguntas">
+                <a class="editor-tarjeta" href="{{base}}/editor/show?seccion=preguntas">
                     <div>
                         <strong>Preguntas</strong>
                         <span class="editor-tarjeta-detalle">Creá, editá o retirá preguntas.</span>
@@ -17,14 +17,14 @@
                     <span aria-hidden="true">→</span>
                 </a>
                 {{#editor}}
-                    <a class="editor-tarjeta" href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=sugerencias">
+                    <a class="editor-tarjeta" href="{{base}}/editor/show?seccion=sugerencias">
                         <div>
                             <strong>Sugerencias</strong>
                             <span class="editor-tarjeta-detalle">Decidí qué aportes publicar.</span>
                         </div>
                         <span aria-hidden="true">→</span>
                     </a>
-                    <a class="editor-tarjeta editor-tarjeta-centrada" href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=reportes">
+                    <a class="editor-tarjeta editor-tarjeta-centrada" href="{{base}}/editor/show?seccion=reportes">
                         <div>
                             <strong>Reportes</strong>
                             <span class="editor-tarjeta-detalle">Revisá las preguntas reportadas.</span>
@@ -33,14 +33,14 @@
                     </a>
                 {{/editor}}
                 {{#administrador}}
-                    <a class="editor-tarjeta" href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=cuentas">
+                    <a class="editor-tarjeta" href="{{base}}/editor/show?seccion=cuentas">
                         <div>
                             <strong>Administrar editores</strong>
                             <span class="editor-tarjeta-detalle">Creá, desactivá o reactivá cuentas.</span>
                         </div>
                         <span aria-hidden="true">→</span>
                     </a>
-                    <a class="editor-tarjeta editor-tarjeta-centrada" href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=estadisticas">
+                    <a class="editor-tarjeta editor-tarjeta-centrada" href="{{base}}/editor/show?seccion=estadisticas">
                         <div>
                             <strong>Ver estadísticas</strong>
                             <span class="editor-tarjeta-detalle">Filtrá los datos e imprimí las tablas.</span>
@@ -57,7 +57,7 @@
         </div>
     {{/inicio}}
     {{^inicio}}
-        <a href="{{base}}/index.php?controller=editor&amp;method=show">Volver al panel</a>
+        <a href="{{base}}/editor/show">Volver al panel</a>
     {{/inicio}}
 
     {{#mensaje}}<p class="editor-aviso" role="status">{{mensaje}}</p>{{/mensaje}}
@@ -69,16 +69,16 @@
             <h1 id="titulo-preguntas">{{categoria_actual}}{{^categoria_actual}}Preguntas por categoría{{/categoria_actual}}</h1>
             <div class="editor-acciones">
                 {{#categoria_actual}}
-                    <a href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=preguntas">Ver categorías</a>
+                    <a href="{{base}}/editor/show?seccion=preguntas">Ver categorías</a>
                 {{/categoria_actual}}
-                <a class="grammys-button" href="{{base}}/index.php?controller=editor&amp;method=formulario{{#categoria_filtro}}&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_actual}}{{/categoria_filtro}}">Nueva pregunta</a>
+                <a class="grammys-button" href="{{base}}/editor/formulario{{#categoria_filtro}}?categoria={{categoria_filtro}}&amp;pagina={{pagina_actual}}{{/categoria_filtro}}">Nueva pregunta</a>
             </div>
         </div>
         {{^categoria_actual}}
             {{#hay_categorias_preguntas}}
                 <nav class="editor-tarjetas editor-categorias" aria-label="Categorías de preguntas">
                     {{#categorias_preguntas}}
-                        <a class="editor-tarjeta" href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=preguntas&amp;categoria={{id}}">
+                        <a class="editor-tarjeta" href="{{base}}/editor/show?seccion=preguntas&amp;categoria={{id}}">
                             <div>
                                 <strong>{{nombre}}</strong>
                                 <span class="editor-tarjeta-detalle">{{total}} en total</span>
@@ -97,8 +97,8 @@
                         <h2>{{enunciado}}</h2>
                         <p>{{dificultad}}{{^dificultad}}Sin clasificar{{/dificultad}} · {{#activa}}Activa{{/activa}}{{^activa}}De baja{{/activa}}</p>
                     </div>
-                    <form class="editor-acciones" method="post" action="{{base}}/index.php?controller=editor&amp;method=estadoPregunta">
-                        <a href="{{base}}/index.php?controller=editor&amp;method=formulario&amp;id={{id}}&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_actual}}">Editar</a>
+                    <form class="editor-acciones" method="post" action="{{base}}/editor/estadoPregunta">
+                        <a href="{{base}}/editor/formulario?id={{id}}&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_actual}}">Editar</a>
                         <input type="hidden" name="token" value="{{token}}">
                         <input type="hidden" name="id" value="{{id}}">
                         <input type="hidden" name="categoria_filtro" value="{{categoria_filtro}}">
@@ -112,11 +112,11 @@
             {{#paginar}}
                 <nav class="editor-acciones editor-paginacion" aria-label="Páginas de preguntas">
                     {{#pagina_anterior}}
-                        <a class="editor-secundario" rel="prev" href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=preguntas&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_anterior}}">Anterior</a>
+                        <a class="editor-secundario" rel="prev" href="{{base}}/editor/show?seccion=preguntas&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_anterior}}">Anterior</a>
                     {{/pagina_anterior}}
                     <span>Página {{pagina_actual}} de {{paginas}}</span>
                     {{#pagina_siguiente}}
-                        <a class="editor-secundario" rel="next" href="{{base}}/index.php?controller=editor&amp;method=show&amp;seccion=preguntas&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_siguiente}}">Siguiente</a>
+                        <a class="editor-secundario" rel="next" href="{{base}}/editor/show?seccion=preguntas&amp;categoria={{categoria_filtro}}&amp;pagina={{pagina_siguiente}}">Siguiente</a>
                     {{/pagina_siguiente}}
                 </nav>
             {{/paginar}}
@@ -135,8 +135,8 @@
                     {{#motivo}}<p class="editor-motivo">{{motivo}}</p>{{/motivo}}
                     {{^motivo}}<p>Sin motivo indicado.</p>{{/motivo}}
                 </div>
-                <form class="editor-acciones" method="post" action="{{base}}/index.php?controller=editor&amp;method=resolverReporte">
-                    <a href="{{base}}/index.php?controller=editor&amp;method=formulario&amp;id={{pregunta_id}}&amp;origen=reportes">Ver pregunta</a>
+                <form class="editor-acciones" method="post" action="{{base}}/editor/resolverReporte">
+                    <a href="{{base}}/editor/formulario?id={{pregunta_id}}&amp;origen=reportes">Ver pregunta</a>
                     <input type="hidden" name="token" value="{{token}}">
                     <input type="hidden" name="id" value="{{id}}">
                     <button type="submit" name="decision" value="conservar" class="editor-secundario">Conservar estado</button>
@@ -163,7 +163,7 @@
                     </ol>
                     <p>Respuesta correcta: opción {{correcta}}</p>
                 </div>
-                <form class="editor-acciones" method="post" action="{{base}}/index.php?controller=editor&amp;method=resolverSugerencia">
+                <form class="editor-acciones" method="post" action="{{base}}/editor/resolverSugerencia">
                     <input type="hidden" name="token" value="{{token}}">
                     <input type="hidden" name="id" value="{{id}}">
                     <button type="submit" name="decision" value="aprobar" class="grammys-button">Aprobar y publicar</button>
@@ -179,7 +179,7 @@
         <section id="cuentas" class="editor-seccion" aria-labelledby="titulo-cuentas">
             <h1 id="titulo-cuentas">Administrar editores</h1>
             <h2>Crear editor</h2>
-            <form class="editor-formulario" method="post" action="{{base}}/index.php?controller=editor&amp;method=crearCuenta" autocomplete="off">
+            <form class="editor-formulario" method="post" action="{{base}}/editor/crearCuenta" autocomplete="off">
                 <input type="hidden" name="token" value="{{token}}">
                 <label for="interno-usuario">Usuario</label>
                 <input id="interno-usuario" name="usuario" pattern="[A-Za-z0-9_]{3,50}" maxlength="50" required>
@@ -194,7 +194,7 @@
                         <h3>{{usuario}}</h3>
                         <p>{{#habilitado}}Activo{{/habilitado}}{{^habilitado}}De baja{{/habilitado}}</p>
                     </div>
-                    <form method="post" action="{{base}}/index.php?controller=editor&amp;method=estadoEditor">
+                    <form method="post" action="{{base}}/editor/estadoEditor">
                         <input type="hidden" name="token" value="{{token}}">
                         <input type="hidden" name="id" value="{{id}}">
                         {{#habilitado}}<button class="editor-secundario" type="submit" name="accion" value="baja" aria-label="Dar de baja a {{usuario}}">Dar de baja</button>{{/habilitado}}
